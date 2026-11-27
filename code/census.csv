@@ -1,0 +1,15 @@
+class,vertices,connected_unlabelled_graphs,walk_candidates,rank_two
+all,1,1,1,0
+all,2,1,1,0
+all,3,2,2,1
+all,4,6,5,3
+all,5,21,8,0
+all,6,112,23,2
+all,7,853,22,0
+all,8,11117,84,3
+all,9,261080,91,0
+all,10,11716571,215,0
+bipartite,11,25598,5,0
+bipartite,12,212780,86,0
+bipartite,13,2241730,6,0
+bipartite,14,31193324,81,0

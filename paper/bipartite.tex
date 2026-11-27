@@ -1,0 +1,78 @@
+\section{Bipartite graphs with singular adjacency}\label{sec:singular-bipartite}
+
+\begin{theorem}\label{thm:singular-bipartite}
+Among connected finite simple bipartite graphs with singular adjacency matrix,
+precisely $P_3$ and $C_4$ have $\rank\am=2$.
+In particular, $P_3$ is the only connected bipartite graph of mixing rank two
+whose two parts have different sizes.
+\end{theorem}
+
+\begin{proof}
+The one-vertex graph has mixing rank one. Suppose $G$ is connected, has at
+least two vertices and has mixing rank two. Write $L,R$ for its two parts,
+of sizes $p\le q$, and write $S=\operatorname{im}\am$. Recall that
+$\dim S=2$, that $\mathbf{1}\in S$, and that the coordinatewise square
+$z\circ z$ of every real adjacency eigenvector belongs to $S$.
+Every eigenspace has dimension at most two. In a two-dimensional eigenspace
+there are two eigenvectors with linearly independent coordinatewise squares:
+indeed the two unit vectors along the orthogonal row directions in the proof
+of Lemma~\ref{lem:flat} yield eigenvectors with disjoint supports.
+This part of that proof holds for all graphs.
+
+With the vertices ordered by parts, write
+$A=\left(\begin{smallmatrix}0&B\\ B^{\mathsf T}&0\end{smallmatrix}\right)$.
+For an eigenvector $z=(u,v)$ of eigenvalue $\theta\ne0$,
+the two equations $Bv=\theta u$, $B^{\mathsf T}u=\theta v$ give
+$\theta\|u\|^2=u^{\mathsf T}Bv=\theta\|v\|^2$.
+Thus the functional
+\[
+ F(w)=\sum_{i\in L}w_i-\sum_{j\in R}w_j
+\]
+annihilates every such $z\circ z$.
+
+\emph{Unequal parts.}
+If $p<q$, then $F(\mathbf{1})\ne0$. All nonzero-eigenvalue unit
+eigenvectors therefore have the same square $w$: their squares belong to
+the line $S\cap\ker F$ and their entries sum to one. In particular,
+$w=x\circ x$ for the positive unit Perron vector $x$ of $A$, and all
+nonzero eigenvalues are simple. The nullity
+$k=p+q-2\rank B$ is at least $q-p$ and at most two.
+If $k=2$, parity forces $q=p+2$ and $\rank B=p$, so every null
+vector vanishes on $L$. The squares of two null vectors would span $S$
+and make $\mathbf{1}$ vanish on $L$, a contradiction. Hence $k=1$,
+$q=p+1$, and the unit null vector vanishes on $L$.
+
+Put $n=p+q$ and let $e$ be the number of edges. Taking diagonals in
+an orthonormal spectral expansion of $I$ gives
+$w_i=1/(n-1)$ on $L$. Doing the same for $A^2$ gives the degrees
+$d_i=(\operatorname{tr}A^2)w_i=2e w_i$ on both parts.
+Consequently the degrees are constant on $L$. For $j\in R$, the
+Perron equation is $\rho x_j=d_j/\sqrt{n-1}$, whereas
+$x_j^2=d_j/(2e)$. Since every degree is positive, these identities
+make the degree constant on $R$ as well; denote the two degrees by
+$d_L,d_R$. Now $pd_L=qd_R$ and $\gcd(p,q)=1$.
+As $1\le d_L\le q$, this forces $d_L=q$ and $G=K_{p,q}$.
+Its adjacency matrix has rank two, so nullity one gives $G=P_3$.
+
+\emph{Equal parts and singular adjacency.}
+If $p=q$ and $A$ is singular, its nullity is even and hence exactly
+two. Both $B$ and $B^{\mathsf T}$ have one-dimensional kernels.
+Choose unit null vectors supported on $L$ and $R$, respectively.
+Their squares span $S$; since $\mathbf{1}\in S$, each square
+equals $1/p$ throughout its own part. Thus $S$ consists precisely of
+the vectors constant on each part. Every unit eigenvector at a nonzero
+eigenvalue has square constant on each part and equal squared norms
+on the two parts. Its square therefore equals $\mathbf{1}/(2p)$.
+All nonzero eigenvalues are simple, and their spectral projectors have
+constant diagonal. The zero spectral projector also has constant
+diagonal, equal to $1/p$. By spectral decomposition, the diagonal of
+every power of $A$ is constant. The walk-regular classification in
+Theorem~\ref{thm:main} gives $G=C_4$.
+
+The mixing matrices of $P_3$ and $C_4$ have rank two by the path
+formula and the calculation for $C_4$ above. Both adjacency matrices
+are singular.
+\end{proof}
+
+Consequently, any further connected bipartite example must have equal
+part sizes and nonsingular adjacency. The path $P_4$ has these properties.

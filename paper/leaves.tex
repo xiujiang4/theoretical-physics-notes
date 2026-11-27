@@ -1,0 +1,123 @@
+\section{Leaves and the unicyclic classification}\label{sec:unicyclic}
+
+Suppose that a connected nonregular graph has $\rank\am=2$. We use
+$S=\operatorname{span}\{\one,d\}$, where $d$ is the vector of vertex
+degrees. In particular the squares of any one real eigenvector, and the
+diagonal entries of any one power of $A$, are affine functions of the degree.
+
+\begin{lemma}\label{lem:pendant}
+Let $u$ be a leaf with neighbor $v$ of degree $k>1$. Every adjacency
+eigenvalue is simple, and every nonzero eigenvector is nonzero at $u$.
+For any real eigenvector $z$ with eigenvalue $\theta$ and any vertex $x$,
+\[
+   z_x^2=z_u^2\left(1+\frac{d_x-1}{k-1}(\theta^2-1)\right).
+\]
+If $k=2$, the graph has at most four vertices. Two leaves can share a
+neighbor only in $P_3$.
+\end{lemma}
+\begin{proof}
+The equation at $u$ gives $z_v=\theta z_u$. The affine function of degree
+giving $z_x^2$ is determined at the two distinct degrees $1,k$, proving the
+identity. If $z_u=0$ it vanishes everywhere. Evaluation at $u$ is therefore
+injective on each real eigenspace, proving simplicity. If $k=2$, denote
+the other neighbor of $v$ by $w$. The equation at $v$ gives
+$z_w=(\theta^2-1)z_u$. Consequently every eigenvalue is a root of the
+nonzero quartic
+\[
+ (\theta^2-1)^2-1-(d_w-1)(\theta^2-1)=0.
+\]
+Simplicity bounds the order by four.
+
+If $u,u'$ are leaves with common neighbor $v$, the zero-eigenvector
+$e_u-e_{u'}$ has squared entries one on these leaves and zero elsewhere.
+Its affine dependence on degree forces these to be the only leaves and
+every other vertex to have the same degree $k$. A positive Perron
+eigenvector is constant, say $r$, on the leaves and constant, say $R$,
+on the remaining vertices. The spectral radius $\rho$ exceeds one
+because the graph contains $P_3$ as a subgraph, so $R=\rho r>r$.
+If there were a nonleaf other than $v$, all its neighbors would be
+nonleaves, giving $\rho R=kR$. At $v$ the same equation gives
+$\rho R=(k-2)R+2r<kR$, a contradiction. Thus the graph is $P_3$.
+\end{proof}
+
+There is a further constraint for any such graph with a leaf and finite
+odd girth $g$. The diagonal of $A^g$ vanishes at a leaf and takes a
+positive value somewhere. As an affine function of $d$, it is therefore
+a positive multiple of $d-1$. Every nonleaf lies on an odd cycle of
+length $g$: any closed walk of this shortest odd length must itself be
+a cycle, since a repeated vertex would split it into shorter closed
+walks, one of them odd.
+
+\begin{theorem}\label{thm:unicyclic}
+Among finite connected simple graphs with exactly one cycle, only
+$C_4$ has average mixing rank two.
+\end{theorem}
+\begin{proof}
+A graph in this class without leaves is a cycle, covered by the
+walk-regular classification. Suppose there is a leaf and the mixing
+rank is two. If any vertex has distance at least two from the unique
+cycle, take an off-cycle parent of a leaf at maximum distance.
+All its children are leaves. It cannot have two such children by
+Lemma~\ref{lem:pendant}, so it has degree two. The same lemma gives at
+most four vertices, whereas a cycle and a path of length two extending
+from it require at least five. Hence all off-cycle vertices are leaves
+attached singly to distinct cycle vertices.
+
+Mark each cycle vertex with an attached leaf. Its positive Perron entry
+is a strictly increasing function of degree throughout the graph,
+by Lemma~\ref{lem:pendant} with $k=3$ and $\rho>1$.
+If every cycle vertex is marked, rotating the cycle and its leaves by
+one vertex is an automorphism of order at least three. This is
+impossible: every automorphism of a graph with simple adjacency spectrum
+acts by a real sign on each eigenline and thus squares to the identity.
+
+Both marked and unmarked vertices are now present. In the eigenvector
+equation for a cycle vertex, its two cycle neighbors have entries determined
+by their marks, and the additional leaf term occurs exactly when the
+vertex is marked. The two possible values at cycle neighbors are distinct.
+Thus within either color the number of marked cycle neighbors is constant.
+For each color this forces a common run length of one or two:
+a run of length at least three would contain a boundary vertex and an
+interior vertex with different same-color neighbor counts. A singleton
+run cannot coexist with a two-vertex run of that color either.
+The cycle word is $(1^a0^b)^m$ with $a,b\in\{1,2\}$.
+Rotation by $a+b$ positions has order $m$, so $m\le2$.
+
+For completeness, the remaining configurations are ruled out by the
+following integer closed-walk counts. Set $g=m(a+b)\ge3$, number the
+cycle vertices $0,\ldots,g-1$ in word order, and let $u$ be the leaf
+attached to vertex $0$. Write $W_j(x)=(A^j)_{xx}$. The vertices
+$u,a,0$ have degrees $1,2,3$, so the middle entry of every displayed
+triple would have to be the average of the other two.
+\[
+\begin{array}{c|c|c|c|ccc}
+ a&b&m&j&W_j(u)&W_j(a)&W_j(0)\\ \hline
+ 1&1&2&4&3&10&13\\
+ 1&2&1&3&0&2&2\\
+ 1&2&2&6&11&30&45\\
+ 2&1&1&3&0&2&2\\
+ 2&1&2&4&3&8&12\\
+ 2&2&1&4&3&9&14\\
+ 2&2&2&4&3&7&12
+\end{array}
+\]
+The entries follow by starting with $w_0=e_x$ and applying
+$w_{i+1}(v)=\sum_{y\sim v} w_i(y)$ for $j$ steps,
+then reading $w_j(x)$. The seven discrepancies exclude every case.
+\end{proof}
+
+More generally, fix the cycle rank $c=|E(G)|-|V(G)|+1\ge1$ of a
+connected graph of mixing rank two. Its $2$-core $H$, obtained by
+iteratively deleting leaves, is nonempty and connected. The deleted
+vertices form trees attached to $H$ at single vertices. If any such
+tree reached distance two from $H$, a parent of a deepest leaf
+would again have either two leaf children or degree two, both
+impossible by Lemma~\ref{lem:pendant} since the graph then has at least
+five vertices. Thus each deleted vertex is a leaf, and no core vertex
+has more than one attached leaf. Leaf deletion preserves $c$, giving
+\[
+ \sum_{v\in V(H)}(d_H(v)-2)=2c-2.
+\]
+All summands are nonnegative, so $\Delta(H)\le2c$ and
+$\Delta(G)\le 2c+1$. The bounded-degree theorem (Theorem~\ref{thm:bounded})
+therefore gives only finitely many such graphs at every fixed cycle rank.

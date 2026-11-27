@@ -1,0 +1,76 @@
+\section{Vertex profiles and algebraic degrees}\label{sec:degree-bound}
+
+Suppose $G$ is connected, $S=\operatorname{im}\am$ has dimension two,
+and the maximum degree of $G$ is $\Delta$.  The vertices are partitioned
+by the relation $u\sim v$ if $s_u=s_v$ for every $s\in S$.  Write $k$
+for the number of classes.  In particular, the absolute value of each
+real adjacency eigenvector is constant on each class, since its
+coordinatewise square belongs to $S$.
+
+\begin{theorem}\label{thm:degree-bound}
+Every adjacency eigenvalue of $G$ is an algebraic integer of degree at
+most $k$. The number of vertices satisfies
+\[
+  |V(G)|\le 2k(2\Delta+1)^{k^2}.
+\]
+In particular, bounds on $k$ and $\Delta$ give only finitely many
+isomorphism classes.
+\end{theorem}
+
+\begin{proof}
+For an eigenvalue $\theta$, fix a nonzero real eigenvector $z$.  Discard
+the classes on which it vanishes, leaving $l\le k$ classes.  For each
+remaining class $C$, let $a_C>0$ be the common absolute value, choose
+one representative $u_C$, and write $z_v=\varepsilon_v a_C$ for
+$v\in C$, with $\varepsilon_v\in\{-1,1\}$.  At the representatives,
+the equations $Az=\theta z$ give $Ba=\theta a$, where
+\[
+  B_{CD}=\varepsilon_{u_C}
+    \sum_{\substack{v\sim_G u_C\\v\in D}}\varepsilon_v .
+\]
+Here $v\sim_G u_C$ denotes adjacency.  This integer matrix depends on
+$z$ and the chosen representatives. Each row has sum of absolute values
+at most $\Delta$.  Its monic characteristic polynomial has degree $l$,
+so the minimal polynomial of $\theta$ has degree at most $k$.
+Pad $B$ with zero rows and columns to order $k$.  There are at most
+$(2\Delta+1)^{k^2}$ integer matrices of this size with entries in
+$[-\Delta,\Delta]$, and each has at most $k$ distinct eigenvalues.
+Every adjacency eigenvalue occurs in this finite list. Its multiplicity
+in $A$ is at most two by the row-outer-product argument in
+Lemma~\ref{lem:flat}. This gives the asserted order bound.
+\end{proof}
+
+\paragraph{Nonregular graphs.}
+If the degree vector $d$ is nonconstant, $S=\operatorname{span}\{\one,d\}$.
+The classes are exactly the degree classes; hence $k\le\Delta$ for a
+connected graph with at least two vertices.  In particular, the
+rank-two finiteness question has an affirmative answer among connected
+nonregular graphs of any fixed maximum degree bound. If such a graph has
+only two degrees, all its adjacency eigenvalues are integral or quadratic.
+
+\paragraph{Repeated eigenvalues.}
+Suppose an adjacency eigenvalue $\theta$ is repeated. In its eigenspace
+choose the two unit eigenvectors $x,y$ with disjoint supports given by
+the row-line argument in Lemma~\ref{lem:flat}; this argument does not
+require walk-regularity. The independent squares $x\circ x,y\circ y$
+span $S$.  Since $\one\in S$, their supports cover all vertices, and
+each square is constant on its support. These are exactly the two
+classes, so Theorem~\ref{thm:degree-bound} gives $k=2$ and finiteness
+at bounded degree. Moreover, at any vertex $u$ in the support of $x$,
+\[
+  \theta=\frac{(Ax)_u}{x_u}
+         =\sum_{v\sim_G u,\,x_v\ne0} x_v/x_u\in\mathbb Z,
+\]
+because every summand equals $1$ or $-1$. Thus every repeated
+eigenvalue is an integer, and all remaining eigenvalues have algebraic
+degree at most two.
+
+\paragraph{Profiles from closed walks.}
+For any fixed positive integer $j$, put $w^{(j)}=\operatorname{diag}(A^j)$.
+By spectral decomposition $w^{(j)}\in S$: each spectral-projector
+diagonal is a sum of coordinatewise squares of orthonormal eigenvectors.
+If $w^{(j)}$ is nonconstant then $S=\operatorname{span}\{\one,w^{(j)}\}$,
+and the classes are its level sets.  Its entries count closed walks and
+are integers between $0$ and $\Delta^j$, giving $k\le\Delta^j+1$.
+Thus a nonconstant closed-walk count at length $j$ also bounds the
+algebraic degree of every adjacency eigenvalue by $\Delta^j+1$.

@@ -1,0 +1,98 @@
+\section{Two vertex equations give a uniform order bound}\label{sec:bounded}
+
+\begin{theorem}\label{thm:bounded}
+Let $G$ be a finite simple graph with average mixing rank two and maximum
+degree $\Delta$. Then
+\[
+ |V(G)|\ \le\ 2\bigl(2^{4\Delta+1}+2^\Delta+2\Delta+1\bigr).
+\]
+In particular, for each fixed $D$ there are only finitely many such graphs
+of maximum degree at most $D$, up to isomorphism. No regularity,
+connectivity or simple-spectrum assumption is required.
+\end{theorem}
+
+\begin{proof}
+Write $S=\operatorname{im}\am=\operatorname{span}\{\one,w\}$ and
+choose vertices $u,v$ with $w_u\ne w_v$. Section~\ref{sec:trees}
+shows that the coordinatewise square of every real eigenvector lies in
+$S$. Lemma~\ref{lem:flat} and its proof give the multiplicity bound two
+without requiring walk-regularity. It will thus suffice to bound the
+number of distinct adjacency eigenvalues.
+
+First suppose a real eigenvector $z$ at $\theta$ has $z_u\ne0$.
+Scale it so that $z_u=1$. There is a real number $t$ such that
+\[
+ z_i^2=L_i(t),\qquad L_i(T)=1+(w_i-w_u)T\quad(i\in V).
+\]
+All these values at $t$ are nonnegative. Choose signs for its coordinates,
+arbitrarily at a zero coordinate. Writing $X_i=\sqrt{L_i}$ and using
+positive square roots when evaluating at $t$, the eigenvector equations
+at the two vertices give
+\[
+ \theta=\sum_{i\sim u}\epsilon_i X_i(t),\qquad
+ \theta X_v(t)=\sum_{j\sim v}\delta_j X_j(t).
+\]
+Here $\delta_j$ absorbs the sign of $z_v$. These equalities also hold if
+$z_v=0$. Fix any of the at most $2^{\deg(u)+\deg(v)}$ choices of signs.
+The necessary equality is $G(t)=0$, where the formal expression is
+\[
+ G(T)=X_v\sum_{i\sim u}\epsilon_i X_i-\sum_{j\sim v}\delta_j X_j.
+\]
+
+Group together vertices having the same $L_i$. Denote the constant
+polynomial $1$ by label $0$ and the nonconstant $L_v$ by label $b$.
+Let $m$ be the number of distinct nonconstant polynomials among $L_v$ and
+the two neighbor lists, so $m\le 2\Delta+1$.
+Over $K=\mathbb R(T)$ their square classes are independent: the product
+of any nonempty subset has a simple zero at the root of each of its
+factors, and hence cannot be a square. Consequently adjoining their
+square roots gives a multiquadratic field of degree $2^m$ with
+basis the square-free monomials and automorphisms given by independent
+sign flips. For completeness, induct on the number of roots: if a square
+root of the next factor already belonged to the previous field, each
+previous sign flip would act on it by a sign. In the square-free
+monomial basis the common eigenspaces of all flips are one-dimensional
+over $K$, so that root would be a rational multiple of a single monomial,
+contradicting square-class independence.
+
+If $G$ is nonzero in this field, its norm (the product over all flips) is a
+nonzero polynomial in $T$ of degree at most $2^m$. Indeed, before reducing
+the squares the product is invariant under the formal sign flips; only
+monomials with all powers even survive. Each of the $2^m$ factors has
+degree at most two in the radicals, and each replacement $X_i^2=L_i(T)$
+has degree one in $T$. Every admissible $t$ for these signs is a real
+root of this polynomial, including any value where a radical vanishes.
+Each $t$ determines at most one $\theta$ by the equation at $u$.
+All such nonidentity sign choices together give at most
+$2^{2\Delta}2^{2\Delta+1}$ eigenvalues.
+
+It remains to examine the sign choices giving a formal identity. Let
+$a_c$ and $b_c$ be the signed counts at $u$ and $v$ for label $c$,
+respectively, and put $X_0=1$. The identity reads
+\[
+ 0=(a_b L_v-b_0)+(a_0-b_b)X_v
+       +\sum_{c\notin\{0,b\}}(a_c X_vX_c-b_cX_c).
+\]
+The displayed constant, singleton and two-factor characters are distinct,
+so their coefficients vanish separately. In particular $a_b L_v=b_0$
+forces $a_b=b_0=0$, since $L_v$ is nonconstant and the counts are
+integers. The other terms give $a_c=b_c=0$ for $c\notin\{0,b\}$ and
+$a_0=b_b$. Thus $\theta=a_0$ belongs to the $2\Delta+1$ integers in
+$[-\Delta,\Delta]$.
+
+Finally, if $z_u=0$, then $z_v\ne0$: an affine function of $w$ vanishing
+at both $w_u$ and $w_v$ vanishes everywhere. Normalize $z_v=1$. Now
+$z_i^2=(w_i-w_u)/(w_v-w_u)$, so all magnitudes are fixed. The signs on
+the neighbors of $v$ give at most $2^\Delta$ values of $\theta$.
+Summing the three bounds and multiplying by two proves the theorem.
+\end{proof}
+
+More locally, write $a=d(u)$ and $b=d(v)$ for any pair with $w_u\ne w_v$.
+There are at most $2^{a+b}$ sign choices and $a+b+1$ nonconstant factors.
+The identity case gives $|\theta|\le a$, and the exceptional normalization
+uses only the $b$ neighbors of $v$. The same proof gives
+\[
+ |V(G)|\le 2\bigl(2^{2(a+b)+1}+2^b+2a+1\bigr).
+\]
+In a nonregular graph one can take $w=d$, so in particular two distinct
+bounded vertex degrees suffice, even when other degrees grow.

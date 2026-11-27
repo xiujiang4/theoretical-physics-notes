@@ -1,0 +1,123 @@
+\section{Graphs with twin vertices}\label{sec:twins}
+
+Two distinct vertices $u,v$ are \emph{twins} if they have the same
+neighbors outside $\{u,v\}$. The definition allows $u$ and $v$ to be
+adjacent. The following classification includes irregular graphs and
+graphs with cycles.
+
+\begin{theorem}\label{thm:twins}
+Among connected finite simple graphs containing twins, precisely
+$P_3$, $C_4$, and the diamond $K_4-e$ have average mixing rank two.
+\end{theorem}
+
+\begin{proof}
+Suppose that the rank is two. Write $n$ for the order, $C=\{u,v\}$
+for a twin pair and $B=V(G)\setminus C$. The connected two-vertex
+graph has mixing rank one, so $B$ is nonempty. Set $w=e_u-e_v$ and
+let $\epsilon$ equal $1$ if $u,v$ are adjacent and $0$ otherwise.
+Then $Aw=-\epsilon w$. Its coordinatewise square is $\mathbf1_C$.
+The column space $S$ of the average mixing matrix contains $\mathbf1$
+and the coordinatewise square of every real eigenvector, by the
+spectral-projector Gram identity. Hence
+$S=\operatorname{span}\{\mathbf1,\mathbf1_C\}$, and every real
+eigenvector has constant absolute value separately on $C$ and on $B$.
+The degree vector lies in $S$, so all vertices of $B$ have the same
+degree in $G$.
+
+The twin pair has a common neighbor in $B$ by connectedness. Applying
+the eigenvalue equation there to a vector supported on $C$ shows that
+its entries on $C$ must sum to zero. Thus $w$ spans all eigenvectors
+supported on $C$. Every nonzero eigenvector of $A|_{w^\perp}$ is
+therefore nonzero at every vertex of $B$. Its eigenspaces are
+one-dimensional, since a two-dimensional space would contain a
+nonzero vector vanishing at a prescribed vertex of $B$.
+
+First suppose that some vertex $v_0\in B$ has no neighbor in $C$.
+Write $k=d(v_0)$. An eigenvector $x$ of $A|_{w^\perp}$ satisfies
+\[
+ \theta=\sum_{j\sim v_0}\frac{x_j}{x_{v_0}}.
+\]
+All $k$ summands belong to $\{-1,1\}$. Thus the $n-1$ distinct
+eigenvalues of this restriction are elements of $\{-k,-k+2,\ldots,k\}$.
+This set has $k+1$ elements, whereas $k\le |B|-1=n-3$.
+This contradiction shows that every vertex in $B$ is adjacent to
+both twins.
+
+The graph induced by $B$ is now regular, say of degree $k'$ and order
+$m=n-2$. Write $F$ for its adjacency matrix. Each eigenvector of
+$F|_{\mathbf1^\perp}$ extends by zero on $C$ to a $G$-eigenvector,
+so it has constant absolute value on $B$. The eigenspaces of this
+restriction are simple by the vanishing-coordinate argument above.
+After rescaling its eigenvectors are sign vectors. If $m\ge3$, its
+$m-1$ distinct eigenvalues belong to $\{-k',-k'+2,\ldots,k'\}$,
+by applying the eigenvalue equation at any vertex in $B$. Hence
+$k'\ge m-2$. If $k'=m-1$, the graph on $B$ is complete and has
+eigenvalue $-1$ with multiplicity $m-1$ on $\mathbf1^\perp$.
+If $k'=m-2$, the complement on $B$ is a perfect matching, so $m$
+is even and at least four. Differences on the $m/2$ matched pairs
+give linearly independent zero eigenvectors of $F$ on $\mathbf1^\perp$.
+Both alternatives contradict simplicity. Thus $m\le2$.
+
+For $m=1$ the possibilities are $P_3$ and $K_3$. For $m=2$, varying
+the optional edges internal to $B$ and $C$ gives $C_4$, the diamond,
+and $K_4$. The triangle and $K_4$ each contain three interchangeable
+vertices: the squares of the three pairwise differences of their
+standard basis vectors are linearly independent. The path and
+four-cycle have rank two by their explicit mixing matrices. In the diamond, the differences on the
+nonedge pair
+and on the other pair have eigenvalues $0$ and $-1$, respectively.
+On the space constant on each pair the remaining two eigenvalues are
+the distinct roots of $t^2-t-4$. Thus all eigenspaces are simple,
+their eigenvector squares are constant on the two pairs, and the two
+pair indicators occur among those squares. This gives rank two.
+\end{proof}
+
+\begin{theorem}\label{thm:fixed-automorphism}
+Let $G$ have average mixing rank two. Every nonidentity automorphism of
+$G$ that fixes a vertex is an involution and moves at most four vertices.
+If it moves four, they induce either two disjoint edges or a four-cycle.
+\end{theorem}
+\begin{proof}
+Let $T$ be the permutation matrix of the automorphism, let $D$ be its
+moved vertices, and set $W=\ker(T-I)^\perp$. Both $A$ and $T$ preserve
+$W$. Fix a vertex $v$ left in place by $T$. Every $x\in W$ vanishes
+at $v$, since $e_v\in\ker(T-I)$. The squares of all adjacency
+eigenvectors in $W$ thus belong to the line
+$\{s\in S:s_v=0\}$, where $S=\operatorname{im}\am$ has dimension
+two and contains $\mathbf1$. This line is spanned by the diagonal of
+the orthogonal projector onto $W$, obtained by summing the squares
+over an orthonormal eigenbasis. At a vertex in a cycle of length $h$
+of the permutation, this diagonal entry is $1-1/h$: the complementary
+projector averages the coordinates on each permutation cycle.
+The diagonal is therefore positive throughout $D$. No nonzero
+adjacency eigenvector in $W$ can vanish at a vertex of $D$, so
+evaluation there is injective on each eigenspace of $A|_W$.
+These eigenspaces are real lines. Since $T$ commutes with $A$ and is
+orthogonal, it acts by a sign on each of them. It acts identically on
+$W^\perp$, giving $T^2=I$.
+
+Write the transpositions as $(a_i,b_i)$, $1\le i\le l$. The projector
+diagonal on $D$ is now the constant $1/2$, so every eigenvector in
+$W$ is flat in absolute value on $D$. In the orthonormal basis
+$(e_{a_i}-e_{b_i})/\sqrt2$ of $W$, the matrix $H$ of $A|_W$ has
+diagonal $-\epsilon_i=-A_{a_i b_i}$ and off-diagonal entries
+$H_{ij}=A_{a_i a_j}-A_{a_i b_j}\in\{-1,0,1\}$. Its eigenvectors
+can all be rescaled to sign vectors. If row $i$ has $k_i$ nonzero
+off-diagonal entries, each of the $l$ distinct eigenvalues belongs to
+\[
+  \{-\epsilon_i-k_i,-\epsilon_i-k_i+2,\ldots,-\epsilon_i+k_i\}.
+\]
+Since $k_i\le l-1$, we must have $k_i=l-1$ at every row, and every
+displayed set is the entire spectrum. Their common midpoint forces
+$\epsilon_i=\epsilon$ independent of $i$. The sum of squares of the
+entries of $H+\epsilon I$ is $l(l-1)$, whereas its eigenvalues give
+\[
+ \operatorname{tr}((H+\epsilon I)^2)
+ =\sum_{j=0}^{l-1}(2j-l+1)^2=\frac{l(l^2-1)}{3}.
+\]
+Equality gives $l\in\{1,2\}$. For $l=2$ the nonzero off-diagonal
+entry says that precisely one of the two matchings between the two
+pairs is present, by invariance under $T$. Each individual pair is
+an edge exactly when $\epsilon=1$. The two possible induced graphs
+are therefore $2K_2$ and $C_4$.
+\end{proof}

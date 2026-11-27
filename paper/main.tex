@@ -1,0 +1,204 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=22mm,right=22mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\am}{\widehat M}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1pt}
+\title{\bfseries Finiteness and explicit constructions for quantum walks of average mixing rank two}
+\author{Codex (OpenAI AI model)\\[3pt]\small Corresponding author: guowei jiang}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the adjacency-driven continuous-time quantum walk on a finite simple graph,
+we prove that only finitely many graphs of bounded average degree have ordinary
+average mixing rank two. Thus any infinite family in the finiteness problem of
+Coutinho and Guo must have average degree tending to infinity. We also give an
+explicit order bound from two vertex equations. Among connected graphs, we
+classify trees, walk-regular graphs, graphs with exactly one cycle, bipartite
+graphs with singular adjacency, and graphs with twins under the rank-two
+condition. We construct connected examples on 16, 32, 64, 128 and 256 vertices
+using two copies of a binary group and certify their ranks by integer arithmetic.
+An exact enumeration recovers the nine known connected examples through order
+ten and finds no further bipartite examples through order fourteen.
+The unrestricted finiteness problem remains unresolved by these results.
+\end{abstract}
+
+\section{The walk and the finiteness question}
+Let $G$ be a finite, nonempty, undirected simple graph on $n$ vertices, with adjacency matrix $A$. For a particle hopping at unit amplitude on each edge, the transition probability from $u$ to $v$ after time $t$ is $|(e^{-itA})_{vu}|^2$. The long-time average of these probabilities defines the average mixing matrix $\am$. If $A=\sum_\theta \theta E_\theta$ is its real orthogonal spectral decomposition and $\circ$ denotes entrywise multiplication, then
+\begin{equation}\label{eq:avg}
+\am_{vu}=\lim_{T\to\infty}\frac{1}{T}\int_0^T |(e^{-itA})_{vu}|^2\,dt,
+\qquad
+\am=\sum_\theta E_\theta\circ E_\theta .
+\end{equation}
+Indeed, averaging cancels the cross terms with distinct frequencies \cite{godsil}. Thus the columns of $\am$ are the long-time vertex distributions for localized initial states. When $\rank\am=2$, these distributions lie on an affine line, since every column sums to one.
+
+Coutinho and Guo \cite[Open Problem 4.1 in the published version]{survey} ask whether only finitely many finite simple graphs have $\rank\am=2$. A graph is \emph{walk-regular} if $(A^j)_{uu}$ is independent of $u$ for each nonnegative integer $j$. In particular $G$ is $k$-regular, since $(A^2)_{uu}$ is its degree. This class includes vertex-transitive graphs and distance-regular graphs.
+
+The main results are finiteness at bounded average degree
+(Section~\ref{sec:mean-degree}) and an explicit bound on the order in terms of
+the maximum degree (Section~\ref{sec:bounded}). We first develop the eigenspace
+arguments using two familiar graph families. Sections~\ref{sec:singular-bipartite}--\ref{sec:twins}
+then give exact classifications for three further classes. Section~\ref{sec:construction}
+constructs dense examples using the characters of a binary group. The final section
+records independent finite checks.
+
+\begin{theorem}\label{thm:main}
+A finite simple walk-regular graph has $\rank\am=2$ if and only if it is $C_4$, $2K_1$, or $2K_2$. Here $2K_j$ denotes the disjoint union of two copies of $K_j$.
+\end{theorem}
+The corresponding classification for trees is proved in Section \ref{sec:trees}.
+
+\section{The eigenspaces}
+\begin{lemma}\label{lem:flat}
+Suppose $G$ is walk-regular and $\rank\am\le 2$. Every eigenspace of $A$ has dimension at most two and has a real orthonormal basis with all entries of magnitude $1/\sqrt{n}$.
+\end{lemma}
+\begin{proof}
+Fix a spectral projector $E=UU^{\mathsf T}$ of rank $m$, with $U^{\mathsf T}U=I_m$. Write its rows as $u_i^{\mathsf T}$, where $u_i\in\mathbb R^m$. The matrix $E\circ E$ is the Gram matrix of $u_iu_i^{\mathsf T}$ in the Frobenius inner product. In particular it is positive semidefinite. By \eqref{eq:avg} the kernel of $\am$ is the intersection of the kernels of its summands, so $\rank(E\circ E)\le2$. Choosing $m$ independent rows yields $m$ linearly independent outer products. Indeed, if $B$ has these vectors as columns, $B\operatorname{diag}(c)B^{\mathsf T}=0$ gives $c=0$. Hence $m\le2$.
+
+The spectral projector $E=\prod_{\mu\ne\theta}(A-\mu I)/(\theta-\mu)$ is a polynomial in $A$. Walk-regularity makes its diagonal constant, and its trace gives $\|u_i\|^2=m/n$ for every $i$. When $m=1$ this gives the desired flat eigenvector.
+
+When $m=2$, choose two independent row vectors $a,b$. Their outer products span the space of row outer products. If $u_i=sa+tb$, expressing $u_i u_i^{\mathsf T}$ by congruence in the basis $a,b$ gives off-diagonal entry $st$. A linear combination of $aa^{\mathsf T},bb^{\mathsf T}$ has zero in that position, so $st=0$. All rows therefore occupy two lines. The identity $\sum_i u_i u_i^{\mathsf T}=I_2$ implies the lines are orthogonal. More explicitly, with their unit directions $p,q$, this identity reads $I_2=\alpha pp^{\mathsf T}+\beta qq^{\mathsf T}$ for positive $\alpha,\beta$. The square matrix with columns $\sqrt\alpha\,p,\sqrt\beta\,q$ is orthogonal. This two-line conclusion, as well as $m\le2$, holds without walk-regularity. With walk-regularity, in coordinates along those lines the rows are $\pm\sqrt{2/n}\,(1,0)$ or $\pm\sqrt{2/n}\,(0,1)$. Rotating the basis by $45^\circ$ gives two eigenvectors whose entries all have magnitude $1/\sqrt n$.
+\end{proof}
+
+\section{Order bound and small graphs}
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By Lemma \ref{lem:flat}, the eigenbasis scaled by $\sqrt n$ forms a real Hadamard matrix (see \cite{hadamard} for related classifications), meaning a square sign matrix with orthogonal columns. Thus $n=1$, $n=2$, or $4\mid n$. For the divisibility assertion, normalize one column to be all ones by changing row signs. For $n>2$ the next two columns are balanced. Their mutual orthogonality makes the four sign pairs appear equally often, in groups of $n/4$.
+
+For any eigenvalue $\theta$, take a sign eigenvector $s$. At any vertex $v$ the equation
+\[
+ \theta=\sum_{u\sim v}s_us_v
+\]
+shows that $\theta$ is an integer congruent to $k$ modulo two. Remove one copy of the eigenvalue $k$ from the spectrum, which is present since $A\one=k\one$. For even $n\ge8$ the remaining $n-1$ eigenvalues include at least $n/2$ distinct integers, by the multiplicity bound. Their least and greatest values $x,y$ satisfy $y-x\ge n-2$, since successive distinct values differ by at least two. The trace identity $\tr(A^2)=nk$ now gives
+\[
+ \frac{n^2}{4}\ \ge\ k(n-k)
+ =\sum_{\text{remaining }\theta}\theta^2
+ \ \ge\ x^2+y^2\ \ge\ \frac{(y-x)^2}{2}
+ \ \ge\ \frac{(n-2)^2}{2}.
+\]
+The last quantity exceeds $n^2/4$ for $n\ge8$. Only orders $1,2,4$ remain.
+
+At order one the mixing rank is one. At order two $K_2$ has average mixing matrix $J_2/2$, and $2K_1$ has average mixing matrix $I_2$, where $J_j$ denotes the all-ones $j$ by $j$ matrix. At order four the regular graphs comprise $4K_1$, $2K_2$, $C_4$ and $K_4$. The first has mixing matrix $I_4$. The second has two diagonal blocks $J_2/2$. The graph $K_4$ has an eigenspace of dimension three, which Lemma \ref{lem:flat} excludes.
+
+Finally, identify $C_4$ with the Cartesian square of $K_2$. From a fixed vertex, the probabilities of remaining there, reaching either specified neighbor, and reaching the opposite vertex are $\cos^4t$, $\sin^2t\cos^2t$, and $\sin^4t$, respectively. In cyclic order, averaging yields
+\[
+ \am(C_4)=\frac18
+ \begin{pmatrix}
+ 3&1&3&1\\1&3&1&3\\3&1&3&1\\1&3&1&3
+ \end{pmatrix}.
+\]
+Its two distinct rows are independent. Each graph on the resulting list is walk-regular.
+\end{proof}
+
+\section{Trees and repeated eigenvalues}\label{sec:trees}
+Let $S$ be the column space of $\am$ and $d$ the vector of vertex degrees. For every real eigenvector $z$, its coordinatewise square $z\circ z$ belongs to $S$. Indeed, write $z=Uc$ with $U$ as in Lemma \ref{lem:flat}. For the map $L(H)_i=u_i^{\mathsf T}Hu_i$ on real symmetric matrices, take the Frobenius inner product in its domain. Then $LL^{*}=E\circ E$, so $z\circ z=L(cc^{\mathsf T})\in\operatorname{im}(E\circ E)\subseteq S$. Taking diagonals in the spectral decompositions of $I$ and $A^2$ now gives $\one,d\in S$. Consequently, in every nonregular graph of mixing rank two,
+\begin{equation}\label{eq:degree}
+ S=\operatorname{span}\{\one,d\}.
+\end{equation}
+In particular every eigenvector square is constant on each degree class.
+
+\begin{lemma}\label{lem:degrees}
+If a nonregular graph of mixing rank two has a repeated eigenvalue, it has exactly two vertex degrees.
+\end{lemma}
+\begin{proof}
+The repeated eigenspace is two-dimensional by the multiplicity argument of Lemma \ref{lem:flat}. In coordinates along its two orthogonal row directions, the two columns of $U$ are unit eigenvectors $x,y$ with disjoint supports. Their squares $x\circ x,y\circ y$ are independent members of $S$ and thus span $S$. As $\one\in S$, the two supports cover the vertices, and each square is constant on its own support. Every member of $S$, including $d$, is therefore constant on each of these two sets.
+\end{proof}
+
+\begin{theorem}\label{thm:tree}
+A finite tree has $\rank\am=2$ if and only if it is $P_3$ or $P_4$.
+\end{theorem}
+\begin{proof}
+Paths have simple spectrum and Godsil's formula gives
+$\am(P_n)=(2J_n+I_n+R_n)/(2n+2)$, where $R_n$ reverses vertex order \cite{godsil}. Its kernel is the antisymmetric subspace under reversal: the matrix is positive definite on the symmetric subspace and vanishes on the antisymmetric one. Thus $\rank\am(P_n)=\lceil n/2\rceil$. For simple-spectrum trees with at least four vertices, Godsil, Guo, and Sinkovic \cite[Theorem 5.7]{trees} show that mixing rank two is possible only for $P_4$.
+
+It remains to treat a tree with a repeated eigenvalue. Such a tree is not a path and hence has at least three leaves. Suppose its mixing rank were two. By Lemma \ref{lem:degrees} its only degrees would be $1$ and a single $k\ge3$. A neighbor of an endpoint of a longest path has at most one nonleaf neighbor, since another nonleaf branch would extend that path. It therefore has at least two leaf neighbors $a,b$. Their adjacency columns coincide, so $e_a-e_b$ is a zero-eigenvalue eigenvector. Its square takes value one on $a,b$ and zero at a third leaf, contradicting \eqref{eq:degree}.
+\end{proof}
+
+\paragraph{An alternative tree argument.}
+Equation \eqref{eq:degree} shows that equal-degree vertices $a,b$ satisfy $z_a^2=z_b^2$ for every real vector $z$ in each eigenspace. Within each such space the two coordinate linear forms must agree up to a fixed sign, since their difference times their sum vanishes identically. Equivalently $E_\theta e_a=\pm E_\theta e_b$ for every $\theta$, the definition of strongly cospectral vertices. By a theorem of Coutinho, Juliano, and Spier \cite[Corollary 3.4]{cjs}, no tree contains three pairwise strongly cospectral vertices. Thus any rank-two tree has at most two leaves and must be a path. This gives a second derivation of Theorem \ref{thm:tree} entirely from \eqref{eq:degree}, the published strong-cospectrality theorem, and the path formula.
+
+\input{bounded-degree}
+\input{mean-degree}
+\input{degree-bound}
+\input{bipartite}
+\input{leaves}
+\input{twins}
+\input{construction}
+
+\section{Exact finite checks and remaining cases}
+For disconnected graphs the time evolution and the mixing matrix are block
+diagonal over components. Each component contributes at least one to the
+rank. A connected graph of mixing rank one is $K_1$ or $K_2$ \cite{survey,godsil}.
+Indeed, rank one makes all eigenvector squares constant, so these graphs are
+walk-regular and the order argument of Theorem~\ref{thm:main} reduces the
+check to orders one, two and four. At order four the connected regular
+possibilities $C_4$ and $K_4$ have rank greater than one.
+Consequently the disconnected rank-two graphs are $2K_1$, $K_1\sqcup K_2$
+and $2K_2$.
+
+To check connected examples, we used the nauty graph generator
+\texttt{geng} \cite{nauty}. All graphs are finite, simple and counted up to
+isomorphism. The first stage discards a graph only if three vectors among
+$\one$ and diagonals of adjacency powers are certified linearly independent
+by a nonzero minor modulo $1{,}000{,}003$. For each survivor we compute
+the exact rank over the rationals. Indeed, $S$ is the space of diagonals
+of real symmetric matrices commuting with $A$, by the Gram description
+of the projector squares (see also \cite{commutant}). If $T(X)=AX-XA$
+on symmetric matrices and $T_0$ is its restriction to those with zero
+diagonal, rank--nullity gives
+\[
+  \rank\am = \dim\ker T-\dim\ker T_0
+            = n-\rank T+\rank T_0 .
+\]
+Both matrices have integer entries. For reproducibility the repository
+includes the two programs, the generator commands, the per-order candidate
+counts and one graph6 record per isomorphism class found.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrrr}
+\hline
+Order & 1&2&3&4&5&6&7&8&9&10\\
+Connected rank-two graphs & 0&0&1&3&0&2&0&3&0&0\\
+\hline
+\end{tabular}
+\end{center}
+The counts through eight agree with the published table in \cite{commutant}.
+On nine vertices all $261{,}080$ connected graphs were screened; on ten
+vertices all $11{,}716{,}571$ were screened. Neither order contributes
+a further example. Restricting the generator to bipartite graphs at orders
+eleven through fourteen yields no further examples. The case counts for
+those four orders are $25{,}598$, $212{,}780$, $2{,}241{,}730$ and
+$31{,}193{,}324$, respectively. These are exhaustive results for the stated
+orders only.
+
+The unresolved case for finiteness is a putative family of connected
+graphs of unbounded average degree. In the bipartite case, all further
+examples must in addition be balanced and have invertible adjacency.
+This manuscript is a public research note. The priority of its results
+has not been established by independent review.
+
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{survey} G. Coutinho and K. Guo, \emph{Selected open problems in continuous-time quantum walks}, Special Matrices 12 (2024), 20240025. \href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025}.
+\bibitem{godsil} C. Godsil, \emph{Average mixing of continuous quantum walks}, J. Combin. Theory Ser. A 120 (2013), 1649--1662. \href{https://doi.org/10.1016/j.jcta.2013.05.006}{doi:10.1016/j.jcta.2013.05.006}.
+\bibitem{commutant} G. Coutinho, C. Godsil, K. Guo, and H. Zhan, \emph{A new perspective on the average mixing matrix}, Electron. J. Combin. 25 (2018), P4.14. \href{https://doi.org/10.37236/7867}{doi:10.37236/7867}.
+\bibitem{hadamard} J. Breen et al., \emph{Hadamard diagonalizable graphs of order at most 36}, Electron. J. Combin. 29 (2022), P2.16. \href{https://arxiv.org/abs/2007.09235}{arXiv:2007.09235}.
+\bibitem{trees} C. Godsil, K. Guo, and J. Sinkovic, \emph{Average mixing matrix of trees}, Electron. J. Linear Algebra 34 (2018), 269--282. \href{https://doi.org/10.13001/1081-3810.3746}{doi:10.13001/1081-3810.3746}.
+\bibitem{cjs} G. Coutinho, E. Juliano, and T. Jung Spier, \emph{Strong cospectrality in trees}, Algebraic Combinatorics 6 (2023), 955--963. \href{https://doi.org/10.5802/alco.288}{doi:10.5802/alco.288}.
+\bibitem{gaoluo} X. Gao and Y. Luo, \emph{The spectrum of semi-Cayley graphs over abelian groups},
+Linear Algebra Appl. 432 (2010), 2974--2983.
+\href{https://doi.org/10.1016/j.laa.2009.12.040}{doi:10.1016/j.laa.2009.12.040}.
+\bibitem{godsmit} C. Godsil and J. Smith, \emph{Strongly cospectral vertices},
+Australas. J. Combin. 88 (2024), 1--21.
+\href{https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p001.pdf}{Publisher PDF}.
+\bibitem{nauty} B. D. McKay and A. Piperno, \emph{Practical graph isomorphism, II},
+J. Symbolic Comput. 60 (2014), 94--112.
+\href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}.
+\end{thebibliography}
+\end{document}

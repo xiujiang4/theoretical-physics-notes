@@ -1,0 +1,78 @@
+\section{Finiteness at bounded average degree}\label{sec:mean-degree}
+
+Strong cospectrality links a set of vertices to its eigenvalue support.
+We use the Galois invariance of the signs, as in Godsil and Smith
+\cite[Lemma 7.3 and Theorem 10.2]{godsmit}, and give the orbit-count
+argument explicitly.
+
+\begin{lemma}\label{lem:factor-count}
+Let $C$ be a set of $t$ pairwise strongly cospectral vertices of a
+finite simple graph. The adjacency characteristic polynomial has at
+least $t$ distinct monic irreducible factors over $\mathbb Q$.
+\end{lemma}
+\begin{proof}
+Fix $u\in C$ and a real spectral projector $E_\theta$. If
+$E_\theta e_u=0$, the projection vanishes on all coordinate vectors of
+$C$. Otherwise for each $v\in C$ there is a unique sign
+$s_\theta(v)$ with $E_\theta e_v=s_\theta(v)E_\theta e_u$.
+Since $E_\theta$ is an orthogonal projector, its principal submatrix
+on $C$ is $\|E_\theta e_u\|^2s_\theta s_\theta^{\mathsf T}$.
+
+These signs are identical at conjugate eigenvalues. Indeed, if $m$ is
+the square-free minimal polynomial of $A$, then
+\[
+ E_\theta=\frac{1}{m'(\theta)}
+       \left.\frac{m(X)}{X-\theta}\right|_{X=A}.
+\]
+The entries belong to $\mathbb Q(\theta)$, and the isomorphism taking
+$\theta$ to any conjugate $\theta'$ takes $E_\theta$ to $E_{\theta'}$.
+It preserves the zero case and each equality
+$E_\theta e_v=\pm E_\theta e_u$. Consequently the sum of the principal
+submatrices over all roots of a single irreducible factor has rank at
+most one. Summing over the factors gives $I_t$, proving the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:mean-degree}
+For each real $D\ge 1$, only finitely many finite connected simple
+graphs of average degree at most $D$ have average mixing rank two,
+up to isomorphism.
+\end{theorem}
+\begin{proof}
+For a monic irreducible factor $p$ of the adjacency characteristic
+polynomial, put $h(p)=\sum_{p(\alpha)=0}\alpha^2$.
+All roots are real and all coefficients are integers.
+For $B\ge1$ there are only finitely many possibilities for $p$ with
+$h(p)\le B$. Indeed, apart from $p=X$, the product of the absolute
+values of the roots is a positive integer. The arithmetic--geometric
+mean inequality applied to their squares implies
+$\deg p\le h(p)$. Also each root has magnitude at most $\sqrt B$.
+Thus for $l=\deg p\le B$, the coefficient of $X^{l-j}$ has magnitude
+at most $\binom{l}{j} B^{j/2}$. Write $F(B)$ for the number of monic
+totally real irreducible integer polynomials with $h(p)\le B$,
+including $X$.
+
+If $G$ has order $n$ and average degree at most $D$, its distinct
+irreducible factors satisfy
+\[
+ \sum_p h(p)\ \le\ \operatorname{tr}(A^2)\ \le\ Dn.
+\]
+Therefore their number is at most $F(B)+Dn/B$. By
+Lemma~\ref{lem:factor-count} this also bounds the size of every
+pairwise strongly cospectral vertex set.
+
+Suppose first that $G$ is nonregular. The identity
+$S=\operatorname{span}\{\one,d\}$ from Section~\ref{sec:trees}
+implies that every degree class is pairwise strongly cospectral.
+At least $n/2$ vertices have degree at most $2D$. Pigeonholing their
+integer degrees gives a class of size at least $cn$, where
+$c=1/[2(\lfloor 2D\rfloor+1)]$.
+Taking $B=2D/c$ gives $cn\le F(B)+cn/2$ and hence
+$n\le 2F(B)/c$. If $G$ is regular, its maximum degree is at most $D$,
+so Theorem~\ref{thm:bounded} supplies the required order bound.
+There are only finitely many simple graphs of bounded order.
+\end{proof}
+
+In particular, there are only finitely many connected planar graphs of
+average mixing rank two, since their average degrees are less than six.
+Any infinite sequence of pairwise nonisomorphic connected rank-two
+graphs must have average degree tending to infinity.
